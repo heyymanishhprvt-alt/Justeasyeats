@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>/pwa-512x512.png</image:loc>
+      <image:title>Easy Eats Food Delivery Manendragarh</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>/images/explore_pizzas.jpg</image:loc>
+      <image:title>Hot Cheesy Pizzas on Easy Eats</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>/images/explore_biryani.jpg</image:loc>
+      <image:title>Royal Dum Biryani on Easy Eats</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>/images/explore_momos.jpg</image:loc>
+      <image:title>Steaming Hot Momos on Easy Eats</image:title>
+    </image:image>
+  </url>
+</urlset>

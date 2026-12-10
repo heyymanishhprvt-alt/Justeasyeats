@@ -1,0 +1,32 @@
+# Easy Eats
+
+> Unified multi-kitchen food delivery, monthly tiffin, and railway station seat delivery platform in Manendragarh, Chhattisgarh (PIN 497442).
+
+Easy Eats lets customers browse 16 food categories from multiple local Manendragarh kitchens and order everything in a single unified cart with fast local delivery.
+
+## Core Offerings
+- **Unified Multi-Kitchen Cart**: Combine dishes across biryani, pizza, momos, platters, street food, sweets, and beverages in one order.
+- **Veg & Non-Veg Switch**: Instant dietary filtering across vegetarian, egg, and non-vegetarian items.
+- **Fast Local Delivery**: Hyperlocal 15-minute kitchen-to-doorstep delivery across Manendragarh (497442).
+
+## Food Categories
+- Tea & Coffee, Shakes, Fresh Juice
+- Pizzas, Burgers, Chinese, Momos
+- Royal Dum Biryani, Meal Platters & Thalis, Parathe
+- Crispy Snacks & Chaat, Street Food, Paneer Dishes, Chicken, Healthy Bowls, Desserts & Sweets
+
+## Special Services
+- **Tiffin Service**: Monthly home-style meal plans delivered daily.
+- **Train Delivery**: Hot meals delivered directly to passenger coach and seat at Manendragarh Railway Station (PNR-linked).
+- **Schedule Delivery**: Pre-book delivery time slots for the same day or next day.
+
+## Payment & Ordering
+- **UPI QR Payment**: Instant QR checkout with UTR verification and payment screenshot upload.
+- **Cash on Delivery (COD)**: Pay in cash when your order arrives.
+- **Promotions & Wallet**: Referral wallet credits and promotional discount coupons (e.g. first-order savings).
+
+## Machine-Readable Endpoints
+- [Storefront Home](/): Main interactive menu, categories, and ordering interface.
+- [Public Menu Feed](/api/catalog): Live JSON feed of available dishes, categories, prices, and kitchen metadata.
+- [Full Catalogue for LLMs](/llms-full.txt): Plain-text Markdown listing of all currently available menu items and prices.
+- [Sitemap](/sitemap.xml): XML sitemap for search indexing.

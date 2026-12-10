@@ -1,0 +1,5 @@
+{
+  "name": "Easy Eats",
+  "description": "Food delivery customer app: browse menu, order and track.",
+  "requestFramePermissions": ["geolocation"]
+}

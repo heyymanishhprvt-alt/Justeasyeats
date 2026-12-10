@@ -1,0 +1,394 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand: #ff2f2f;
+  --color-brand-hover: #e02020;
+  --color-brand-soft: #fff1f1;
+  --color-ink: #18181b;
+  --color-ink-muted: #64748b;
+  --color-surface: #ffffff;
+  --color-canvas: #f8f9fa;
+  --color-success: #15803d;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #ff2f2f;
+    touch-action: manipulation;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Snappy microinteractions (<300ms) */
+@keyframes ee-cart-squish {
+  0% { transform: scale(1, 1); }
+  35% { transform: scale(1.14, 0.86); }
+  70% { transform: scale(0.94, 1.08); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes ee-modal-in {
+  0% { opacity: 0; transform: translateY(12px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes ee-sheet-up {
+  0% { opacity: 0.7; transform: translateY(28px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ee-drawer-in {
+  0% { opacity: 0.7; transform: translateX(28px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ee-check-pop {
+  0% { opacity: 0; transform: scale(0.4); }
+  65% { opacity: 1; transform: scale(1.22); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ee-arc-dot {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  50% { opacity: 0.95; transform: translate(18px, -28px) scale(1.1); }
+  100% { opacity: 0; transform: translate(42px, -12px) scale(0.4); }
+}
+
+@keyframes ee-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes ee-section-in {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ee-fab-halo {
+  0%, 100% { box-shadow: 0 8px 22px -4px rgba(255, 47, 47, 0.45), 0 0 0 0 rgba(255, 47, 47, 0.28); }
+  50% { box-shadow: 0 10px 26px -4px rgba(255, 47, 47, 0.55), 0 0 0 8px rgba(255, 47, 47, 0); }
+}
+
+@keyframes ee-auth-enter {
+  0% { opacity: 0; transform: translateY(16px) scale(0.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes ee-step-slide {
+  0% { opacity: 0; transform: translateX(18px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ee-call-bar {
+  0%, 100% { transform: scaleY(0.35); opacity: 0.6; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes ee-otp-fill {
+  0% { transform: scale(0.92); }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.animate-cart-squish {
+  animation: ee-cart-squish 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-modal-in {
+  animation: ee-modal-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-sheet-up {
+  animation: ee-sheet-up 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-drawer-in {
+  animation: ee-drawer-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-check-pop {
+  animation: ee-check-pop 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-arc-dot {
+  animation: ee-arc-dot 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-ee-marquee {
+  display: flex;
+  width: max-content;
+  animation: ee-marquee 58s linear infinite;
+}
+
+.animate-ee-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-section-in {
+  animation: ee-section-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fab-halo {
+  animation: ee-fab-halo 2.8s ease-in-out infinite;
+}
+
+.animate-auth-enter {
+  animation: ee-auth-enter 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-step-slide {
+  animation: ee-step-slide 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-call-bar {
+  transform-origin: center;
+  animation: ee-call-bar 900ms ease-in-out infinite;
+}
+
+@keyframes ee-tagline-swap {
+  0% {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-otp-fill {
+  animation: ee-otp-fill 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-tagline-swap {
+  animation: ee-tagline-swap 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ee-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.ee-shimmer {
+  background: linear-gradient(90deg, #f4f4f5 25%, #e4e4e7 50%, #f4f4f5 75%);
+  background-size: 200% 100%;
+  animation: ee-shimmer 1.35s ease-in-out infinite;
+}
+
+@keyframes ee-sheet-spring {
+  0% {
+    opacity: 0.4;
+    transform: translateY(100%);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-spring {
+  animation: ee-sheet-spring 340ms cubic-bezier(0.22, 1.18, 0.36, 1) both;
+}
+
+@keyframes ee-cart-bounce {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.28) rotate(-8deg);
+  }
+  60% {
+    transform: scale(0.92) rotate(5deg);
+  }
+  85% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-cart-bounce {
+  animation: ee-cart-bounce 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes ee-menu-crossfade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-menu-crossfade {
+  animation: ee-menu-crossfade 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ee-tick-circle {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ee-tick-draw {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-tick-circle {
+  animation: ee-tick-circle 360ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-tick-draw {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: ee-tick-draw 380ms cubic-bezier(0.22, 1, 0.36, 1) 160ms forwards;
+}
+
+@keyframes ee-veggie-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.85);
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 20px), 105vh, 0) rotate(var(--spin, 200deg)) scale(1.05);
+  }
+}
+
+.animate-veggie-fall {
+  animation-name: ee-veggie-fall;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation-fill-mode: forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes ee-splash-logo {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ee-splash-progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-splash-logo {
+  animation: ee-splash-logo 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-splash-progress {
+  animation: ee-splash-progress 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button:not(:disabled):active {
+    transform: scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-cart-squish,
+  .animate-cart-bounce,
+  .animate-modal-in,
+  .animate-sheet-up,
+  .animate-sheet-spring,
+  .animate-drawer-in,
+  .animate-check-pop,
+  .animate-arc-dot,
+  .animate-ee-marquee,
+  .animate-section-in,
+  .animate-fab-halo,
+  .animate-auth-enter,
+  .animate-step-slide,
+  .animate-call-bar,
+  .animate-otp-fill,
+  .animate-tagline-swap,
+  .animate-menu-crossfade,
+  .animate-tick-circle,
+  .animate-tick-draw,
+  .animate-veggie-fall,
+  .animate-splash-logo,
+  .animate-splash-progress,
+  .ee-shimmer {
+    animation: none !important;
+  }
+}

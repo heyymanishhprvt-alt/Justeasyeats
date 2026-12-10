@@ -1,0 +1,260 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Security Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function parentUserExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // --- Validation Blueprints (Anti-Update-Gap) ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'name', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid', 'name', 'phone', 'email', 'role',
+          'referralCode', 'walletBalancePaise', 'promotionalConsent',
+          'accountStatus', 'createdAt', 'updatedAt'
+        ])
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidId(data.uid)
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 80
+        && data.role == 'customer'
+        && (!('phone' in data) || (data.phone is string && data.phone.size() >= 10 && data.phone.size() <= 20))
+        && (!('email' in data) || (data.email is string && data.email.size() <= 120))
+        && (!('referralCode' in data) || (data.referralCode is string && data.referralCode.size() >= 4 && data.referralCode.size() <= 32))
+        && (!('walletBalancePaise' in data) || (data.walletBalancePaise is number && data.walletBalancePaise >= 0 && data.walletBalancePaise <= 100000000))
+        && (!('promotionalConsent' in data) || data.promotionalConsent is bool)
+        && (!('accountStatus' in data) || data.accountStatus in ['ACTIVE', 'DEACTIVATION_REQUESTED', 'DELETION_REQUESTED'])
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAddress(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'label', 'line1', 'area', 'city',
+          'pincode', 'lat', 'lng', 'isDefault', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'label', 'line1', 'area', 'city',
+          'pincode', 'lat', 'lng', 'isDefault', 'createdAt', 'updatedAt'
+        ])
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && isValidId(data.userId)
+        && data.label is string && data.label.size() >= 1 && data.label.size() <= 40
+        && data.line1 is string && data.line1.size() >= 3 && data.line1.size() <= 200
+        && data.area is string && data.area.size() >= 2 && data.area.size() <= 100
+        && data.city is string && data.city.size() >= 2 && data.city.size() <= 60
+        && data.pincode is string && data.pincode.size() == 6 && data.pincode.matches('^[0-9]{6}$')
+        && data.lat is number && data.lat >= -90 && data.lat <= 90
+        && data.lng is number && data.lng >= -180 && data.lng <= 180
+        && data.isDefault is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrderRecord(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'orderNumber', 'status', 'payableTotalPaise',
+          'paymentMethod', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'orderNumber', 'status', 'payableTotalPaise',
+          'paymentMethod', 'createdAt', 'updatedAt'
+        ])
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && isValidId(data.userId)
+        && data.orderNumber is string && data.orderNumber.size() >= 3 && data.orderNumber.size() <= 32
+        && data.status in ['PENDING_PAYMENT', 'PENDING', 'CONFIRMED', 'PREPARING', 'OUT_FOR_DELIVERY', 'DELIVERED', 'CANCELLED']
+        && data.payableTotalPaise is number && data.payableTotalPaise >= 0 && data.payableTotalPaise <= 100000000
+        && data.paymentMethod in ['UPI', 'CARD', 'COD', 'WALLET']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidConsent(data, userId) {
+      return data.keys().hasAll(['userId', 'type', 'accepted', 'documentVersion', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'type', 'accepted', 'documentVersion', 'createdAt'])
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && isValidId(data.userId)
+        && data.type in ['terms', 'privacy', 'promotional']
+        && data.accepted is bool
+        && data.documentVersion is string && data.documentVersion.size() >= 1 && data.documentVersion.size() <= 24
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSupportTicket(data, userId) {
+      return data.keys().hasAll(['userId', 'subject', 'message', 'status', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'subject', 'message', 'status', 'createdAt'])
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && isValidId(data.userId)
+        && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 140
+        && data.message is string && data.message.size() >= 3 && data.message.size() <= 1000
+        && data.status == 'OPEN'
+        && data.createdAt is timestamp;
+    }
+
+    // --- Private Customer Profile (PII strictly isolated to owner) ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().role == existing().role
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update profile contact details & preferences (never wallet balance)
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'phone', 'email', 'promotionalConsent', 'accountStatus', 'updatedAt'])
+        );
+
+      allow delete: if false;
+
+      // --- Saved Addresses Subcollection ---
+      match /addresses/{addressId} {
+        allow get: if isValidId(userId) && isValidId(addressId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(addressId)
+          && isOwner(userId)
+          && isValidAddress(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(addressId)
+          && isOwner(userId)
+          && isValidAddress(incoming(), userId)
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'line1', 'area', 'city', 'pincode', 'lat', 'lng', 'isDefault', 'updatedAt'])
+          && parentUserExists(userId);
+
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(addressId)
+          && isOwner(userId)
+          && existing().userId == request.auth.uid;
+      }
+
+      // --- Customer Order Snapshots Subcollection (Terminal State Locked) ---
+      match /orders/{orderId} {
+        allow get: if isValidId(userId) && isValidId(orderId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(orderId)
+          && isOwner(userId)
+          && isValidOrderRecord(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(orderId)
+          && isOwner(userId)
+          && isValidOrderRecord(incoming(), userId)
+          && !(existing().status in ['DELIVERED', 'CANCELLED'])
+          && incoming().userId == existing().userId
+          && incoming().orderNumber == existing().orderNumber
+          && incoming().payableTotalPaise == existing().payableTotalPaise
+          && incoming().paymentMethod == existing().paymentMethod
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          && parentUserExists(userId);
+
+        allow delete: if false;
+      }
+
+      // --- Append-only Consent Audit Log ---
+      match /consents/{consentId} {
+        allow get: if isValidId(userId) && isValidId(consentId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(consentId)
+          && isOwner(userId)
+          && isValidConsent(incoming(), userId)
+          && incoming().createdAt == request.time
+          && parentUserExists(userId);
+
+        allow update, delete: if false;
+      }
+
+      // --- Customer Support Tickets ---
+      match /support_tickets/{ticketId} {
+        allow get: if isValidId(userId) && isValidId(ticketId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(ticketId)
+          && isOwner(userId)
+          && isValidSupportTicket(incoming(), userId)
+          && incoming().createdAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if false;
+
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(ticketId)
+          && isOwner(userId)
+          && existing().userId == request.auth.uid;
+      }
+    }
+  }
+}

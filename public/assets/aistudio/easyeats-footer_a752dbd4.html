@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Easy Eats – Footer + Train Delivery</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{background:#f3f3f3;min-height:100vh;display:flex;justify-content:center}
+  .app{width:100%;max-width:420px;background:#fff;min-height:100vh;position:relative;overflow:hidden}
+  .footer{background:#ff2b2b;color:#fff;margin:12px;border-radius:20px;padding:16px}
+  .footer h2{font-size:17px;font-weight:800}
+  .footer p.sub{font-size:12px;opacity:.9;margin:2px 0 12px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .card{background:rgba(255,255,255,.16);border:0;border-radius:14px;padding:12px;text-align:left;color:#fff;cursor:pointer}
+  .card:active{transform:scale(.97)}
+  .card .ic{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:16px;margin-bottom:8px}
+  .card b{display:block;font-size:13px}
+  .card span{display:block;font-size:10.5px;opacity:.9;margin-top:3px;line-height:1.35}
+  .contact{border-top:1px solid rgba(255,255,255,.25);margin-top:14px;padding-top:10px;font-size:11px;line-height:1.7}
+  /* sheet */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:10}
+  .overlay.open{display:flex}
+  .sheet{background:#fff;width:100%;max-width:420px;border-radius:22px 22px 0 0;padding:18px;max-height:92vh;overflow:auto;color:#222}
+  .sheet h3{font-size:18px;margin-bottom:4px}
+  .sheet .hint{font-size:12px;color:#777;margin-bottom:14px}
+  label{display:block;font-size:12px;font-weight:600;margin:10px 0 4px}
+  input,select{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:12px;font-size:15px;outline:none}
+  input:focus,select:focus{border-color:#ff2b2b}
+  .row{display:flex;gap:10px}.row>div{flex:1}
+  .btn{width:100%;margin-top:16px;padding:14px;border:0;border-radius:14px;background:#ff2b2b;color:#fff;font-weight:700;font-size:15px}
+  .btn.ghost{background:#f1f1f1;color:#444;margin-top:8px}
+  .err{color:#d00;font-size:11.5px;margin-top:3px;min-height:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:9px 13px;border:1.5px solid #ddd;border-radius:999px;font-size:13px;background:#fff}
+  .chip.on{background:#ff2b2b;border-color:#ff2b2b;color:#fff}
+  .plan{border:1.5px solid #ddd;border-radius:14px;padding:12px;margin-bottom:10px}
+  .plan.on{border-color:#ff2b2b;background:#fff3f3}
+  .plan b{font-size:14px}.plan small{display:block;color:#666;margin-top:3px;font-size:12px}
+  .ok{background:#eaf9ee;border:1px solid #b6e6c1;border-radius:12px;padding:12px;font-size:13px;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div style="padding:30px 16px;font-weight:800;color:#ff2b2b;font-size:20px">Easy Eats <small style="color:#999;font-weight:500;font-size:12px">(your app content)</small></div>
+
+  <div class="footer">
+    <h2>More Ways to Order on Easy Eats</h2>
+    <p class="sub">Manendragarh's own multi-kitchen food delivery network</p>
+    <div class="grid">
+      <button class="card" onclick="openSheet('tiffin')"><div class="ic">🍱</div><b>Tiffin Service</b><span>Monthly menu, fresh home-style meals daily.</span></button>
+      <button class="card" onclick="openSheet('schedule')"><div class="ic">🕒</div><b>Schedule Delivery</b><span>Pick any time today. Pay first, we deliver on time.</span></button>
+      <button class="card" onclick="openSheet('train')"><div class="ic">🚆</div><b>Train Delivery</b><span>Hot meals to your seat at Manendragarh Station.</span></button>
+      <button class="card" onclick="openSheet('refer')"><div class="ic">🪙</div><b>Refer &amp; Earn</b><span>Invite friends, earn ₹75 wallet cashback.</span></button>
+      <button class="card" onclick="alert('Toggle Veg / Non-Veg menu')"><div class="ic">🌿</div><b>Veg &amp; Non-Veg</b><span>Tap to switch menus instantly.</span></button>
+      <button class="card" onclick="alert('Show Most Loved')"><div class="ic">❤️</div><b>Most Loved</b><span>Top-rated favorites across 10+ kitchens.</span></button>
+    </div>
+    <div class="contact">Manendragarh, Chhattisgarh 497442 · +91 771 402 8898<br>support@easyeats.in</div>
+  </div>
+</div>
+
+<div class="overlay" id="ov" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheet"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const sheet=$('sheet'), ov=$('ov');
+function closeSheet(){ov.classList.remove('open')}
+function openSheet(k){sheet.innerHTML=views[k]();ov.classList.add('open');if(inits[k])inits[k]()}
+
+const views={
+train:()=>`
+  <h3>🚆 Train Delivery</h3>
+  <p class="hint">Get hot food delivered to your seat at Manendragarh Station.</p>
+  <label>PNR Number</label>
+  <input id="pnr" inputmode="numeric" maxlength="10" placeholder="10-digit PNR">
+  <div class="err" id="e-pnr"></div>
+  <label>Train Number / Name</label>
+  <input id="tname" placeholder="e.g. 12812 Hatia Express">
+  <div class="err" id="e-tname"></div>
+  <div class="row">
+    <div><label>Arrival Time at Station</label><input id="ttime" type="time"><div class="err" id="e-ttime"></div></div>
+    <div><label>Date</label><input id="tdate" type="date"><div class="err" id="e-tdate"></div></div>
+  </div>
+  <div class="row">
+    <div><label>Coach</label><input id="coach" maxlength="3" placeholder="B2" style="text-transform:uppercase"><div class="err" id="e-coach"></div></div>
+    <div><label>Seat No.</label><input id="seat" inputmode="numeric" maxlength="3" placeholder="45"><div class="err" id="e-seat"></div></div>
+  </div>
+  <label>Mobile Number</label>
+  <input id="tphone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile">
+  <div class="err" id="e-tphone"></div>
+  <button class="btn" onclick="submitTrain()">Continue to Menu</button>
+  <button class="btn ghost" onclick="closeSheet()">Cancel</button>
+  <div id="tout"></div>`,
+tiffin:()=>`
+  <h3>🍱 Easy Tiffin Service</h3>
+  <p class="hint">Monthly subscription with a fixed daily menu delivered to your door.</p>
+  <label>Full Name</label><input id="fname" placeholder="Your name"><div class="err" id="e-fname"></div>
+  <label>Mobile Number</label><input id="fphone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile"><div class="err" id="e-fphone"></div>
+  <label>Delivery Address</label><input id="faddr" placeholder="House no, street, landmark"><div class="err" id="e-faddr"></div>
+  <label>Meal Plan</label>
+  <div class="plan on" data-p="2600" data-n="Lunch" onclick="pickPlan(this)"><b>Lunch · 26 days</b><small>Roti, sabzi, dal, rice, salad · ₹2,600</small></div>
+  <div class="plan" data-p="2600" data-n="Dinner" onclick="pickPlan(this)"><b>Dinner · 26 days</b><small>Roti, sabzi, dal, rice, sweet (Sun) · ₹2,600</small></div>
+  <div class="plan" data-p="4800" data-n="Lunch + Dinner" onclick="pickPlan(this)"><b>Lunch + Dinner · 26 days</b><small>Best value · ₹4,800</small></div>
+  <label>Food Type</label>
+  <div class="chips" id="ftype"><div class="chip on" onclick="pickOne(this,'ftype')">🌿 Veg</div><div class="chip" onclick="pickOne(this,'ftype')">🍗 Non-Veg</div></div>
+  <div class="row">
+    <div><label>Start Date</label><input type="date" id="tstart"><div class="err" id="e-tstart"></div></div>
+    <div><label>Duration</label><select id="tdur"><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option></select></div>
+  </div>
+  <label>Special Instructions (optional)</label><input id="fnote" placeholder="Less spicy, no onion, etc.">
+  <div class="ok" id="tsum"></div>
+  <button class="btn" onclick="submitTiffin()">Subscribe &amp; Pay</button>
+  <button class="btn ghost" onclick="closeSheet()">Cancel</button>
+  <div id="tfout"></div>`,
+schedule:()=>`
+  <h3>🕒 Schedule Delivery</h3>
+  <p class="hint">Choose any time today. Payment is required first to confirm your slot.</p>
+  <label>Full Name</label><input id="sname" placeholder="Your name"><div class="err" id="e-sname"></div>
+  <label>Mobile Number</label><input id="sphone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile"><div class="err" id="e-sphone"></div>
+  <label>Delivery Address</label><input id="saddr" placeholder="House no, street, landmark"><div class="err" id="e-saddr"></div>
+  <label>Delivery Time (today)</label>
+  <div class="chips" id="slots">${slotList().map(s=>`<div class="chip" onclick="pickSlot(this)">${s}</div>`).join('')||'<small>No slots left today</small>'}</div>
+  <div class="err" id="e-slot"></div>
+  <label>What would you like? (kitchen / items)</label><input id="sitems" placeholder="e.g. 2 Paneer Butter Masala, 4 Naan"><div class="err" id="e-sitems"></div>
+  <label>Payment Method</label>
+  <div class="chips" id="spay"><div class="chip on" onclick="pickOne(this,'spay')">UPI</div><div class="chip" onclick="pickOne(this,'spay')">Card</div><div class="chip" onclick="pickOne(this,'spay')">Wallet</div></div>
+  <label>Note for Delivery (optional)</label><input id="snote" placeholder="Call before arriving">
+  <div class="ok">💳 Pay now → order confirmed → delivered at your chosen time.</div>
+  <button class="btn" onclick="submitSchedule()">Pay &amp; Confirm</button>
+  <button class="btn ghost" onclick="closeSheet()">Cancel</button>
+  <div id="sout"></div>`,
+refer:()=>`<h3>🪙 Refer &amp; Earn</h3><p class="hint">Sign in to earn ₹75 wallet cashback per referral.</p><button class="btn" onclick="closeSheet()">Share Invite Link</button>`
+};
+const today=()=>new Date().toISOString().slice(0,10);
+const inits={
+  train:()=>{const d=$('tdate');d.min=today();d.value=today()},
+  tiffin:()=>{const d=$('tstart');d.min=today();d.value=today();$('tdur').onchange=tiffinSum;tiffinSum()},
+  schedule:()=>{slot=null}
+};
+function slotList(){const s=[];let h=new Date().getHours()+2;for(;h<=22;h++)s.push(`${String(h).padStart(2,'0')}:00`,`${String(h).padStart(2,'0')}:30`);return s}
+function pickOne(el,id){document.querySelectorAll('#'+id+' .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on')}
+const chosen=id=>document.querySelector('#'+id+' .chip.on').textContent;
+function check(rules,v){let ok=true;for(const k in rules){const bad=!rules[k][0].test(v(k));$('e-'+k).textContent=bad?rules[k][1]:'';if(bad)ok=false}return ok}
+
+function pickPlan(el){document.querySelectorAll('.plan').forEach(p=>p.classList.remove('on'));el.classList.add('on');tiffinSum()}
+function tiffinSum(){const p=document.querySelector('.plan.on'),m=+$('tdur').value;$('tsum').innerHTML=`${p.dataset.n} × ${m} month${m>1?'s':''} = <b>₹${(p.dataset.p*m).toLocaleString('en-IN')}</b><br><small>Paid upfront. Sundays off for Lunch/Dinner-only plans.</small>`}
+function submitTiffin(){
+  const v=id=>$(id).value.trim();
+  if(!check({fname:[/.{2,}/,'Enter your name'],fphone:[/^[6-9]\d{9}$/,'Enter valid 10-digit mobile'],faddr:[/.{6,}/,'Enter full address'],tstart:[/.+/,'Select start date']},v))return;
+  const p=document.querySelector('.plan.on'),m=+$('tdur').value;
+  const order={name:v('fname'),phone:v('fphone'),address:v('faddr'),plan:p.dataset.n,food:chosen('ftype'),start:v('tstart'),months:m,total:p.dataset.p*m,note:v('fnote')};
+  console.log('Tiffin subscription',order);
+  $('tfout').innerHTML=`<div class="ok">✅ Subscription request saved<br>${order.plan} · ${order.food} · ${m} month(s)<br>Starts ${order.start} · Total ₹${order.total.toLocaleString('en-IN')}<br><small>Next: payment screen.</small></div>`;
+}
+
+let slot=null;
+function pickSlot(el){pickOne(el,'slots');slot=el.textContent;$('e-slot').textContent=''}
+function submitSchedule(){
+  const v=id=>$(id).value.trim();
+  let ok=check({sname:[/.{2,}/,'Enter your name'],sphone:[/^[6-9]\d{9}$/,'Enter valid 10-digit mobile'],saddr:[/.{6,}/,'Enter full address'],sitems:[/.{3,}/,'Tell us what you want']},v);
+  if(!slot){$('e-slot').textContent='Pick a delivery time';ok=false}
+  if(!ok)return;
+  const order={name:v('sname'),phone:v('sphone'),address:v('saddr'),date:today(),time:slot,items:v('sitems'),pay:chosen('spay'),note:v('snote')};
+  console.log('Scheduled order',order);
+  $('sout').innerHTML=`<div class="ok">✅ Slot reserved for ${order.time} today<br>Pay via ${order.pay} to confirm.<br><small>Order is confirmed only after payment succeeds.</small></div>`;
+}
+
+function submitTrain(){
+  const v=id=>$(id).value.trim();
+  const rules={
+    pnr:[/^\d{10}$/,'Enter a valid 10-digit PNR'],
+    tname:[/.{3,}/,'Enter train number or name'],
+    ttime:[/.+/,'Select arrival time'],
+    tdate:[/.+/,'Select date'],
+    coach:[/^[A-Za-z]{1,2}\d{0,2}$/,'Enter coach, e.g. B2 / S5'],
+    seat:[/^\d{1,3}$/,'Enter seat number'],
+    tphone:[/^[6-9]\d{9}$/,'Enter valid 10-digit mobile']
+  };
+  let ok=true;
+  for(const k in rules){const bad=!rules[k][0].test(v(k));$('e-'+k).textContent=bad?rules[k][1]:'';if(bad)ok=false}
+  if(!ok)return;
+  const order={pnr:v('pnr'),train:v('tname'),arrival:v('tdate')+' '+v('ttime'),coach:v('coach').toUpperCase(),seat:v('seat'),phone:v('tphone')};
+  console.log('Train order details',order);
+  $('tout').innerHTML=`<div class="ok">✅ Details saved<br>PNR ${order.pnr} · ${order.train}<br>Coach ${order.coach}, Seat ${order.seat}<br>Arrival ${order.arrival}<br><small>Next: choose food. Order must be placed ≥2 hrs before arrival.</small></div>`;
+}
+</script>
+</body>
+</html>
