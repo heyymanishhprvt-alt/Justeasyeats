@@ -2,9 +2,8 @@ import crypto from 'crypto';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
-import { createServer as createViteServer } from 'vite';
 import type { ZodType } from 'zod';
-import { AuthService } from './src/server/auth';
+import { AuthService } from './src/server/auth.ts';
 import {
   AppError,
   blockSensitiveFiles,
@@ -15,9 +14,9 @@ import {
   createRateLimiter,
   requestLogger,
   sendError,
-} from './src/server/security';
-import { EasyEatsService } from './src/server/service';
-import { ServerStore } from './src/server/store';
+} from './src/server/security.ts';
+import { EasyEatsService } from './src/server/service.ts';
+import { ServerStore } from './src/server/store.ts';
 import {
   cancelOrderSchema,
   consentUpdateSchema,
@@ -37,7 +36,7 @@ import {
   supportTicketSchema,
   validateCouponSchema,
   verifyPhoneCodeSchema,
-} from './src/server/validation';
+} from './src/server/validation.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1028,6 +1027,8 @@ async function startServer() {
   });
 
   if (process.env.NODE_ENV !== 'production') {
+    // Loaded lazily so production/server bundles never pull in Vite.
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',

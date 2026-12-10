@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import type { Request, Response } from 'express';
-import { AppError } from './security';
+import { AppError } from './security.ts';
 
 const SESSION_COOKIE_NAME = 'ee_session';
 const REFRESH_COOKIE_NAME = 'ee_refresh';

@@ -1,4 +1,4 @@
-import type { PublicCatalogData } from './types';
+import type { PublicCatalogData } from './types.ts';
 
 // Real studio food photography served from /public/images/
 export const IMG_PIZZA = '/images/dish_cheese_paneer_pizza_1795884197092.jpg';

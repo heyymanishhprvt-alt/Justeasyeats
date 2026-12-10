@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import type { NotificationLogEntry } from '../shared/types';
+import type { NotificationLogEntry } from '../shared/types.ts';
 
 export interface SmsSendRequest {
   phone: string;

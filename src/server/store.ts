@@ -1,4 +1,4 @@
-import { createSeedData } from '../shared/seedData';
+import { createSeedData } from '../shared/seedData.ts';
 import type {
   BusinessSettings,
   Category,
@@ -15,8 +15,8 @@ import type {
   UserAddress,
   UserPersonalization,
   WalletTransaction,
-} from '../shared/types';
-import type { AuthService } from './auth';
+} from '../shared/types.ts';
+import type { AuthService } from './auth.ts';
 
 export interface StoredUser {
   id: string;
