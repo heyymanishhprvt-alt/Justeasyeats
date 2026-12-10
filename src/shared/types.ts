@@ -1,8 +1,8 @@
-import type { UserPersonalization } from './personalization';
-import type { ReferralRecord } from './referralRules';
+import type { UserPersonalization } from './personalization.ts';
+import type { ReferralRecord } from './referralRules.ts';
 
-export type { UserPersonalization, UserPermissionsState, SupportedLanguage } from './personalization';
-export type { ReferralRecord, ReferralTrackingStatus } from './referralRules';
+export type { UserPersonalization, UserPermissionsState, SupportedLanguage } from './personalization.ts';
+export type { ReferralRecord, ReferralTrackingStatus } from './referralRules.ts';
 
 export type ActorRole = 'customer' | 'system';
 

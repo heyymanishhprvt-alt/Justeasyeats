@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { MAX_ITEM_QUANTITY } from '../shared/orderEngine';
+import { MAX_ITEM_QUANTITY } from '../shared/orderEngine.ts';
 
 const phoneSchema = z
   .string()

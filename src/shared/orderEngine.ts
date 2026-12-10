@@ -1,4 +1,4 @@
-import { calculateItemUnitPricePaise, calculateOrderBill, validateCoupon } from './pricing';
+import { calculateItemUnitPricePaise, calculateOrderBill, validateCoupon } from './pricing.ts';
 import type {
   BusinessSettings,
   CartSelection,
@@ -9,7 +9,7 @@ import type {
   FoodSource,
   FulfilmentGroup,
   OrderItemSnapshot,
-} from './types';
+} from './types.ts';
 
 export interface SearchFilters {
   categoryId?: string | null;

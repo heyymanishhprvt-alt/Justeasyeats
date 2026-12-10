@@ -1,14 +1,14 @@
 import crypto from 'crypto';
-import firebaseConfig from '../../firebase-applet-config.json';
-import { buildMultiSourceOrderDraft, checkServiceability } from '../shared/orderEngine';
-import { DEFAULT_PERSONALIZATION } from '../shared/personalization';
-import { formatPaise, validateCoupon } from '../shared/pricing';
+import firebaseConfig from '../../firebase-applet-config.json' with { type: 'json' };
+import { buildMultiSourceOrderDraft, checkServiceability } from '../shared/orderEngine.ts';
+import { DEFAULT_PERSONALIZATION } from '../shared/personalization.ts';
+import { formatPaise, validateCoupon } from '../shared/pricing.ts';
 import {
   REFERRAL_CONFIG,
   doesOrderQualifyForReferral,
   evaluateReferralApplication,
-} from '../shared/referralRules';
-import { CURRENT_TERMS_VERSION } from '../shared/seedData';
+} from '../shared/referralRules.ts';
+import { CURRENT_TERMS_VERSION } from '../shared/seedData.ts';
 import type {
   AppBootstrapData,
   CartSelection,
@@ -24,17 +24,17 @@ import type {
   UserAddress,
   UserPersonalization,
   WalletTransaction,
-} from '../shared/types';
-import type { AuthService } from './auth';
-import { NotificationService } from './notifications';
-import { AppError, sanitizeText } from './security';
+} from '../shared/types.ts';
+import type { AuthService } from './auth.ts';
+import { NotificationService } from './notifications.ts';
+import { AppError, sanitizeText } from './security.ts';
 import {
   formatIndianPhone,
   normalizePhone,
   ServerStore,
   toPublicProfile,
   type StoredUser,
-} from './store';
+} from './store.ts';
 
 const STAGES: { status: OrderStatus; atSec: number; note: string }[] = [
   { status: 'CONFIRMED', atSec: 10, note: 'Order confirmed' },

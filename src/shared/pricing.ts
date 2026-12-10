@@ -3,7 +3,7 @@ import type {
   Coupon,
   FoodItem,
   OrderBillBreakdown,
-} from './types';
+} from './types.ts';
 
 export function formatPaise(paise: number): string {
   const safe = Math.round(paise);

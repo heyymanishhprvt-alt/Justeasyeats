@@ -1,0 +1,8 @@
+[build]
+  command = "bun run build"
+  publish = "dist"
+
+[dev]
+  command = "bunx vite --port 5173"
+  targetPort = 5173
+  framework = "#custom"
